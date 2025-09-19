@@ -1,0 +1,27 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+      http:
+
+exporters:
+  logging:
+    loglevel: debug
+  otlp_loki:
+    endpoint: "http://loki:3100/loki/api/v1/push"
+  otlp_tempo:
+    endpoint: "http://tempo:3200"
+  otlp_mimir:
+    endpoint: "http://mimir:9095"
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [logging, otlp_tempo]
+    metrics:
+      receivers: [otlp]
+      exporters: [logging, otlp_mimir]
+    logs:
+      receivers: [otlp]
+      exporters: [logging, otlp_loki]
